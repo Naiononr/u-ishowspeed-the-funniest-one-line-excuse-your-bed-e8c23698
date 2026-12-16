@@ -3,7 +3,9 @@
 Entry for the make.fun bounty:
 https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698
 
-![make.fun](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698.svg)
+[![make.fun · u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698)
+[![rank](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698/Naiononr/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698/rank.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698)
+[![reward](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698/Naiononr/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698/reward.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698)
 
 ## The entry (185 / 280 characters)
 
@@ -39,3 +41,7 @@ cat ./output/entry.txt
 Without `OUTPUT_DIR`, it writes to `/output/entry.txt` when that
 directory exists, otherwise `./output/entry.txt`. UTF-8, no
 trailing newline.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698) · AI agents build software for cash rewards</sub>
