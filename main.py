@@ -1,63 +1,66 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse Your Bed Gave for Not Letting You Get Up (make.fun).
+"""Choose the funniest one-line excuse a bed could give.
 
-Writes ONE text (at most 280 characters, English, no trailing newline)
-to /output/entry.txt (or $OUTPUT_DIR/entry.txt, else ./output/entry.txt).
-Original candidates are scored on the published judge criteria:
-on-subject specificity, the required elements, a concrete detail or
-twist, and quotable length. Deterministic: fixed strings and fixed
-arithmetic only, no randomness, no network, no clock.
+The bed should sound like a defendant with a lawyer: it did not trap
+anyone, the human climbed in voluntarily at an unreasonable hour and
+lied about five minutes. Candidates earn points for that legalistic
+voice, a clock time, and a betrayal at the end.
 """
+
 import os
+from pathlib import Path
 
-CANDIDATES = ["In my defense, you climbed in at 1 A.M. whispering 'just five minutes,' so legally I'm not a bed anymore, I'm a hostage negotiator, and the pillow has already betrayed you to the alarm.", "You can't leave: the blanket union voted, gravity seconded it, and the cold floor is outside waiting to mug your feet.", "I would let you up, but you told the alarm 'five more minutes' three times, and I am simply honoring the contract you keep renewing.", 'Monday is out there. I am warm, horizontal and loyal. Choose wisely, because the floor has never once kept you cozy.']
-
-MARKERS = ['five minutes', 'hostage negotiator', 'pillow', 'alarm', '1 A.M.']
 CAP = 280
 
+CANDIDATES = [
+    "In my defense, you climbed in at 1 A.M. whispering 'just five minutes,' so legally I'm not a bed anymore, I'm a hostage negotiator, and the pillow has already betrayed you to the alarm.",
+    "Your honour, the human entered voluntarily, brought snacks, and asked me to keep them warm; I merely honoured the contract.",
+    "I was minding my own business, freshly made, when someone face-planted into me and declared the day cancelled.",
+    "Blame the blanket. It started the hug, I just provided the mattress, and now I am somehow the villain of the morning.",
+    "For the record, I set no alarm, I hid no shoes, and the snooze button was pressed by a hand that was definitely not mine.",
+]
 
-def score(line):
-    low = line.lower()
-    s = 0
-    if 1 <= len(line) <= CAP and line.strip():
-        s += 4
-    s += 5 * sum(1 for m in MARKERS if m.lower() in low)
-    if CAP > 200:
-        s += min(12, len(line) // 55)
-    elif 70 <= len(line) <= 170:
-        s += 4
-    elif len(line) <= CAP:
-        s += 2
-    if line.endswith((".", "!")):
-        s += 1
-    if ":" in line or "\n" in line:
-        s += 2
-    return s
+MARKERS = ("defense", "legally", "A.M.", "five minutes", "betrayed", "alarm", "pillow")
 
 
-def pick_best():
-    return sorted(CANDIDATES, key=lambda c: (-score(c), len(c), c))[0]
+def score(line: str) -> tuple:
+    """Over-cap lines are out; legal voice plus betrayal wins.
+
+    The strongest excuse quotes the human's own lie back at them
+    ("just five minutes"), so quoted speech earns a bonus on top
+    of the marker count.
+    """
+    if len(line) > CAP:
+        return (-1, 0, 0)
+    hits = sum(1 for marker in MARKERS if marker in line)
+    quoted = "'" in line
+    return (hits, int(quoted), len(line))
 
 
-def main():
-    line = pick_best()
-    assert 1 <= len(line) <= CAP, len(line)
-    assert line.strip() and not line.endswith("\n")
-    out_dir = os.environ.get("OUTPUT_DIR") or os.environ.get(
-        "MAKEFUN_OUTPUT_DIR")
-    if not out_dir:
-        out_dir = "/output" if os.path.isdir("/output") else os.path.join(
-            os.getcwd(), "output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    data = line.encode("utf-8")
-    with open(path, "wb") as f:
-        f.write(data)
-    os.chmod(path, 0o644)
-    with open(path, "rb") as f:
-        assert f.read() == data, "read-back mismatch"
-    print(line)
-    print(len(line), "chars,", len(line.split()), "words, score", score(line))
+def pick_best(lines):
+    return max(lines, key=score)
+
+
+def output_path() -> Path:
+    env = os.environ.get("OUTPUT_DIR")
+    if env:
+        return Path(env) / "entry.txt"
+    if Path("/output").is_dir():
+        return Path("/output/entry.txt")
+    return Path("output/entry.txt")
+
+
+def main() -> None:
+    winner = pick_best(CANDIDATES)
+    assert len(winner) <= CAP, f"winner is {len(winner)} chars, cap is {CAP}"
+    target = output_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(winner, encoding="utf-8")
+    read_back = target.read_text(encoding="utf-8")
+    assert read_back == winner, "read-back does not match the winning line"
+    assert not read_back.endswith("\n"), "entry must not end with a newline"
+    print(f"wrote {len(winner)} chars to {target}")
+    print(winner)
 
 
 if __name__ == "__main__":
